@@ -1,0 +1,14 @@
+BasedOnStyle: LLVM
+BreakBeforeBraces: Allman
+AllowShortFunctionsOnASingleLine: None
+IndentCaseLabels: true
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+ColumnLimit: 110
+AlignConsecutiveMacros:
+  Enabled: true
+  AcrossEmptyLines: false
+  AcrossComments: false
+  AlignCompound: false
+  AlignFunctionPointers: false

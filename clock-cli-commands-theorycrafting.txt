@@ -1,0 +1,4 @@
+clock -t 15min 30sec
+clock -t 1h 25min
+clock -s
+clock -a 15:32

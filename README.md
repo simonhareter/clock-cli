@@ -1,2 +1,2 @@
-# timer-alarm-c
+# clock-cli
 yea
