@@ -1,2 +1,2 @@
 # clock-cli
-yea
+Simple clock functions like stopwatch, alarms and timers.
