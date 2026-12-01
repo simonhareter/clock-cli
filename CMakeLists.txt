@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.23)
 
 project(clock VERSION 0.0.1
-              DESCRIPTION "alarm/timer tui"
+              DESCRIPTION "clock cli"
               LANGUAGES C)
 
 # Generate compile_commands.json

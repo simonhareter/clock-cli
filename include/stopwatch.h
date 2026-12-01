@@ -1,5 +1,34 @@
 #ifndef STOPWATCH_H
 #define STOPWATCH_H
 
+#define _POSIX_C_SOURCE 200809L
+
+#include <stdbool.h>
+#include <sys/select.h>
+#include <time.h>
+
+typedef struct
+{
+  struct timespec start;
+  struct timespec now;
+  struct timespec paused;
+
+  bool is_paused;
+  bool is_running;
+
+  long total_paused_ms;
+  long paused_ms;
+  long seconds;
+  long hundredsth;
+} Stopwatch;
+
+typedef struct
+{
+  fd_set readfds;
+} InputState;
+
 void run_stopwatch();
+long calculate_ms_diff(const struct timespec *minuend, const struct timespec *subtrahend);
+void update_stopwatch(Stopwatch *stopwatch);
+void read_input(Stopwatch *stopwatch, InputState *input_state);
 #endif

@@ -1,0 +1,12 @@
+Diagnostics:
+  ClangTidy:
+    Add:
+      - bugprone-* 
+      - performance-*
+      - readability-*
+    Remove:
+      - bugprone-reserved-identifier
+CompileFlags:
+  Add:
+    - -Iinclude
+      

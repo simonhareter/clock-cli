@@ -4,5 +4,4 @@
 void run_timer();
 void set_alarm();
 
-
 #endif

@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <termios.h>
 #include <unistd.h>
+
 int main(int argc, char *argv[])
 {
   struct termios original_attributes;
@@ -13,12 +14,12 @@ int main(int argc, char *argv[])
   enable_raw_mode(&original_attributes);
   hide_cursor();
 
-  int c;
+  int chr;
   opterr = 0;
 
-  while ((c = getopt(argc, argv, "a:hst:v")) != -1)
+  while ((chr = getopt(argc, argv, "a:hst:v")) != -1)
   {
-    switch (c)
+    switch (chr)
     {
       case 'v':
         printf("clock 0.0.1\n");
