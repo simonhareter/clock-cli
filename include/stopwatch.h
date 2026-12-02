@@ -7,6 +7,11 @@
 #include <sys/select.h>
 #include <time.h>
 
+#define MSEC_TIMEOUT       10
+#define MS_PER_SECOND      1000L
+#define NS_PER_MILLISECOND 1000000L
+#define MS_PER_HUNDREDTH   10L
+
 typedef struct
 {
   struct timespec start;

@@ -1,5 +1,6 @@
 #include "stopwatch.h"
 #include "terminal.h"
+#include "timer.h"
 #include <bits/getopt_core.h>
 #include <getopt.h>
 #include <stdio.h>
@@ -7,12 +8,21 @@
 #include <termios.h>
 #include <unistd.h>
 
+struct termios original_attributes;
+
+void cleanup()
+{
+  disable_raw_mode(&original_attributes);
+  show_cursor();
+}
+
 int main(int argc, char *argv[])
 {
-  struct termios original_attributes;
+  atexit(cleanup);
 
   enable_raw_mode(&original_attributes);
   hide_cursor();
+  fflush(stdout);
 
   int chr;
   opterr = 0;
@@ -33,7 +43,10 @@ int main(int argc, char *argv[])
         run_stopwatch();
         break;
       case 't':
+      {
+        run_timer(optarg);
         break;
+      }
       case '?':
         if (optopt == 'a')
         {

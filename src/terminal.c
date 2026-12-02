@@ -4,9 +4,9 @@
 #include <termios.h>
 #include <unistd.h>
 
-void die(const char *s)
+void die(const char *message)
 {
-  perror(s);
+  perror(message);
   exit(1);
 }
 
@@ -33,7 +33,7 @@ void enable_raw_mode(struct termios *original_attributes)
   raw_attributes.c_iflag &= ~(BRKINT | ICRNL | INPCK | ISTRIP | IXON);
   raw_attributes.c_oflag &= ~(OPOST);
   raw_attributes.c_cflag |= (CS8);
-  raw_attributes.c_lflag &= ~(ECHO | ICANON | IEXTEN | ISIG);
+  raw_attributes.c_lflag &= ~(ECHO | ICANON | IEXTEN);
   raw_attributes.c_cc[VMIN] = 0;
   raw_attributes.c_cc[VTIME] = 1;
 

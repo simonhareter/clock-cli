@@ -8,11 +8,6 @@
 #include <time.h>
 #include <unistd.h>
 
-#define MSEC_TIMEOUT     10
-#define MS_PER_SECOND    1000L
-#define NS_PER_SECOND    1000000L
-#define MS_PER_HUNDREDTH 10L
-
 void run_stopwatch()
 {
   bool is_running = true;
@@ -55,13 +50,13 @@ void run_stopwatch()
         read_input(&stopwatch, &input_state);
         break;
 
-      // nothing was read -> timer ran out
-      case 0:
-        update_stopwatch(&stopwatch);
-        break;
-
       default:
-        fprintf(stderr, "An error in stopwatch has occurred\n");
+        break;
+    }
+
+    if (stopwatch.is_running && !stopwatch.is_paused)
+    {
+      update_stopwatch(&stopwatch);
     }
   }
 }
@@ -106,7 +101,7 @@ void read_input(Stopwatch *stopwatch, InputState *input_state)
 long calculate_ms_diff(const struct timespec *minuend, const struct timespec *subtrahend)
 {
   return ((minuend->tv_sec - subtrahend->tv_sec) * MS_PER_SECOND) +
-         ((minuend->tv_nsec - subtrahend->tv_nsec) / NS_PER_SECOND);
+         ((minuend->tv_nsec - subtrahend->tv_nsec) / NS_PER_MILLISECOND);
 }
 
 void update_stopwatch(Stopwatch *stopwatch)
