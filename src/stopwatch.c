@@ -68,7 +68,20 @@ void read_input(Stopwatch *stopwatch, InputState *input_state)
   if (FD_ISSET(STDIN_FILENO, &input_state->readfds))
   {
     char chr;
-    read(STDIN_FILENO, &chr, 1);
+    ssize_t bytes_read = read(STDIN_FILENO, &chr, 1);
+
+    if (bytes_read == -1)
+    {
+      perror("error during stopwatch reading input");
+      stopwatch->is_running = false;
+      return;
+    }
+
+    if (bytes_read == 0)
+    {
+      stopwatch->is_running = false;
+      return;
+    }
 
     switch (chr)
     {

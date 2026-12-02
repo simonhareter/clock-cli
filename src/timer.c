@@ -28,7 +28,7 @@ void run_timer(char *arg)
 
   if (!parse_input(&timer, arg))
   {
-    fprintf(stderr, "the timer format is invalid\n");
+    fprintf(stderr, "the timer format is invalid\n\r");
     return;
   }
 
@@ -73,7 +73,21 @@ void read_timer_input(Timer *timer, InputState *input_state)
   if (FD_ISSET(STDIN_FILENO, &input_state->readfds))
   {
     char chr;
-    read(STDIN_FILENO, &chr, 1);
+
+    ssize_t bytes_read = read(STDIN_FILENO, &chr, 1);
+
+    if (bytes_read == -1)
+    {
+      perror("error during timer reading input");
+      timer->is_running = false;
+      return;
+    }
+
+    if (bytes_read == 0)
+    {
+      timer->is_running = false;
+      return;
+    }
 
     switch (chr)
     {
@@ -81,7 +95,7 @@ void read_timer_input(Timer *timer, InputState *input_state)
         timer->is_running = false;
         break;
       case 'p':
-        if (timer->is_running)
+        if (timer->is_running && !timer->is_paused)
         {
           clock_gettime(CLOCK_MONOTONIC, &timer->paused);
 
