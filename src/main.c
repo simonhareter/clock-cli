@@ -1,3 +1,5 @@
+#include "alarm.h"
+#include "clock.h"
 #include "stopwatch.h"
 #include "terminal.h"
 #include "timer.h"
@@ -27,10 +29,22 @@ int main(int argc, char *argv[])
   int chr;
   opterr = 0;
 
-  while ((chr = getopt(argc, argv, "a:hst:v")) != -1)
+  bool is_debug = false;
+  bool run_alarm_flag = false;
+  bool run_stopwatch_flag = false;
+  bool run_timer_flag = false;
+
+  ClockConfig config = {
+      .is_debug = false,
+  };
+
+  while ((chr = getopt(argc, argv, "a:dhst:v")) != -1)
   {
     switch (chr)
     {
+      case 'd':
+        is_debug = true;
+        break;
       case 'v':
         printf("clock 0.0.1\n");
         return EXIT_SUCCESS;
@@ -38,13 +52,14 @@ int main(int argc, char *argv[])
         printf("For help you are at the right place!\n");
         return EXIT_SUCCESS;
       case 'a':
+        run_alarm_flag = true;
         break;
       case 's':
-        run_stopwatch();
+        run_stopwatch_flag = true;
         break;
       case 't':
       {
-        run_timer(optarg);
+        run_timer_flag = true;
         break;
       }
       case '?':
@@ -65,6 +80,19 @@ int main(int argc, char *argv[])
         // getopt must have returned something i didnt anticipate;
         abort();
         break;
+    }
+
+    if (run_alarm_flag)
+    {
+      run_alarm(optarg, &config);
+    }
+    else if (run_stopwatch_flag)
+    {
+      run_stopwatch(&config);
+    }
+    else if (run_timer_flag)
+    {
+      run_timer(optarg, &config);
     }
   }
 

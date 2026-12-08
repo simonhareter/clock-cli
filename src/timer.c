@@ -9,13 +9,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define DECIMAL_BASE       10
-#define SECONDS_PER_MINUTE 60
-#define MINUTES_PER_HOUR   60
-#define HOURS_PER_DAY      24
-#define HOURS_MAX          99
-
-void run_timer(char *arg)
+void run_timer(char *arg, ClockConfig *config)
 {
   Timer timer = {
       .initial_seconds = 0,

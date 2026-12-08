@@ -3,6 +3,7 @@
 
 #define _POSIX_C_SOURCE 200809L
 
+#include "clock.h"
 #include <stdbool.h>
 #include <sys/select.h>
 #include <time.h>
@@ -32,7 +33,7 @@ typedef struct
   fd_set readfds;
 } InputState;
 
-void run_stopwatch();
+void run_stopwatch(ClockConfig *config);
 long calculate_ms_diff(const struct timespec *minuend, const struct timespec *subtrahend);
 void update_stopwatch(Stopwatch *stopwatch);
 void read_input(Stopwatch *stopwatch, InputState *input_state);

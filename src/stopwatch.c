@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include "stopwatch.h"
+#include "clock.h"
 #include <bits/time.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -8,7 +9,7 @@
 #include <time.h>
 #include <unistd.h>
 
-void run_stopwatch()
+void run_stopwatch(ClockConfig *config)
 {
   bool is_running = true;
   bool is_paused = false;
