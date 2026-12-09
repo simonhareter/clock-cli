@@ -5,7 +5,7 @@ IndentCaseLabels: true
 IndentWidth: 2
 TabWidth: 2
 UseTab: Never
-ColumnLimit: 120
+ColumnLimit: 110
 AlignConsecutiveMacros:
   Enabled: true
   AcrossEmptyLines: false

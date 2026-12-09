@@ -5,12 +5,21 @@
 #include "timer.h"
 #include <bits/getopt_core.h>
 #include <getopt.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <termios.h>
 #include <unistd.h>
 
 struct termios original_attributes;
+
+ClockConfig *config;
+
+void handle_sigint(int signal)
+{
+  (void)signal;
+  config->interrupted = 1;
+}
 
 void cleanup()
 {
@@ -20,6 +29,14 @@ void cleanup()
 
 int main(int argc, char *argv[])
 {
+  ClockConfig clock_config = {
+      .is_debug = false,
+      .interrupted = 0,
+  };
+
+  config = &clock_config;
+
+  signal(SIGINT, handle_sigint);
   atexit(cleanup);
 
   enable_raw_mode(&original_attributes);
@@ -34,14 +51,11 @@ int main(int argc, char *argv[])
   bool run_stopwatch_flag = false;
   bool run_timer_flag = false;
 
-  ClockConfig config = {
-      .is_debug = false,
-  };
-
   while ((chr = getopt(argc, argv, "a:dhst:v")) != -1)
   {
     switch (chr)
     {
+
       case 'd':
         is_debug = true;
         break;
@@ -84,15 +98,15 @@ int main(int argc, char *argv[])
 
     if (run_alarm_flag)
     {
-      run_alarm(optarg, &config);
+      run_alarm(optarg, config);
     }
     else if (run_stopwatch_flag)
     {
-      run_stopwatch(&config);
+      run_stopwatch(config);
     }
     else if (run_timer_flag)
     {
-      run_timer(optarg, &config);
+      run_timer(optarg, config);
     }
   }
 

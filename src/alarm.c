@@ -1,10 +1,14 @@
 #include "alarm.h"
 #include "clock.h"
+#include "notification.h"
+#include "terminal.h"
 #include "timer.h"
 #include <regex.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 void run_alarm(char *arg, ClockConfig *config)
 {
@@ -20,12 +24,75 @@ void run_alarm(char *arg, ClockConfig *config)
   }
 
   extract_values(arg, &alarm);
-  printf("hours: %d minutes: %d\r\n", alarm.hours, alarm.minutes);
+
+  time_t last_check = time(NULL);
+
+  struct tm *local_tm = localtime(&last_check);
+
+  struct tm alarm_tm = *local_tm;
+
+  alarm_tm.tm_hour = alarm.hours;
+  alarm_tm.tm_min = alarm.minutes;
+  alarm_tm.tm_sec = 0;
+
+  if (is_tomorrow(&alarm))
+  {
+    alarm_tm.tm_mday++;
+  }
+
+  time_t alarm_time = mktime(&alarm_tm);
+
+  bool is_running = true;
+
+  char alarm_str[ALARM_STRING_SIZE];
+
+  while (is_running && !config->interrupted)
+  {
+    time_t now = time(NULL);
+    char now_str[ALARM_STRING_SIZE];
+
+    struct tm *now_tm = localtime(&now);
+
+    strftime(alarm_str, sizeof(alarm_str), "%H:%M", &alarm_tm);
+    strftime(now_str, sizeof(now_str), "%H:%M:%S", now_tm);
+
+    printf("Current time: %s | Alarm set for: %s\r", now_str, alarm_str);
+
+    if (difftime(now, last_check) >= 1)
+    {
+      if (now_tm->tm_hour == alarm_tm.tm_hour && now_tm->tm_min == alarm_tm.tm_min &&
+          now_tm->tm_sec == alarm_tm.tm_sec)
+      {
+        is_running = false;
+      }
+
+      last_check = now;
+
+      printf("Current time: %s | Alarm set for: %s\r", now_str, alarm_str);
+      fflush(stdout);
+    }
+  }
+
+  if (!config->interrupted)
+  {
+    erase_in_line();
+    send_notification();
+  }
+}
+
+bool is_tomorrow(Alarm *alarm)
+{
+  time_t now = time(NULL);
+
+  struct tm *local_now = localtime(&now);
+
+  int local_now_hour = local_now->tm_hour;
+
+  return local_now_hour > alarm->hours;
 }
 
 bool validate_input(char *arg, ClockConfig *config)
 {
-
   size_t str_len = strlen(arg);
 
   if (str_len != EXPECTED_STR_LEN)

@@ -4,4 +4,5 @@ target_sources(${PROJECT_NAME} PRIVATE
     timer.c
     stopwatch.c
     alarm.c
+    notification.c
 )
