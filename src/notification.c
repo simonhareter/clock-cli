@@ -5,7 +5,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-void send_notification()
+void send_notification(const char *message)
 {
   pid_t pid = fork();
 
@@ -18,7 +18,7 @@ void send_notification()
   // 0 is the id of the child process created to call notify-send
   if (pid == 0)
   {
-    execlp("notify-send", "notify-send", "Clock CLI", "Your alarm is ringing!", (char *)NULL);
+    execlp("notify-send", "notify-send", "Clock CLI", message, (char *)NULL);
 
     perror("execlp failed");
     _exit(NOTIFICATION_FAILED_STATUS_CODE);

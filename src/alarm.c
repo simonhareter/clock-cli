@@ -76,7 +76,7 @@ void run_alarm(char *arg, ClockConfig *config)
   if (!config->interrupted)
   {
     erase_in_line();
-    send_notification();
+    send_notification("Your alarm is ringing!");
   }
 }
 

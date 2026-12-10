@@ -31,6 +31,9 @@ int main(int argc, char *argv[])
 {
   ClockConfig clock_config = {
       .is_debug = false,
+      .run_alarm_flag = false,
+      .run_stopwatch_flag = false,
+      .run_timer_flag = false,
       .interrupted = 0,
   };
 
@@ -46,18 +49,13 @@ int main(int argc, char *argv[])
   int chr;
   opterr = 0;
 
-  bool is_debug = false;
-  bool run_alarm_flag = false;
-  bool run_stopwatch_flag = false;
-  bool run_timer_flag = false;
-
   while ((chr = getopt(argc, argv, "a:dhst:v")) != -1)
   {
     switch (chr)
     {
 
       case 'd':
-        is_debug = true;
+        config->is_debug = true;
         break;
       case 'v':
         printf("clock 0.0.1\n");
@@ -66,14 +64,14 @@ int main(int argc, char *argv[])
         printf("For help you are at the right place!\n");
         return EXIT_SUCCESS;
       case 'a':
-        run_alarm_flag = true;
+        config->run_alarm_flag = true;
         break;
       case 's':
-        run_stopwatch_flag = true;
+        config->run_stopwatch_flag = true;
         break;
       case 't':
       {
-        run_timer_flag = true;
+        config->run_timer_flag = true;
         break;
       }
       case '?':
@@ -96,15 +94,15 @@ int main(int argc, char *argv[])
         break;
     }
 
-    if (run_alarm_flag)
+    if (config->run_alarm_flag)
     {
       run_alarm(optarg, config);
     }
-    else if (run_stopwatch_flag)
+    else if (config->run_stopwatch_flag)
     {
       run_stopwatch(config);
     }
-    else if (run_timer_flag)
+    else if (config->run_timer_flag)
     {
       run_timer(optarg, config);
     }

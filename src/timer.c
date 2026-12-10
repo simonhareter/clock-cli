@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include "timer.h"
+#include "notification.h"
 #include "stopwatch.h"
 #include <bits/time.h>
 #include <stdbool.h>
@@ -59,6 +60,8 @@ void run_timer(char *arg, ClockConfig *config)
       update_timer(&timer);
     }
   }
+
+  send_notification("Your timer is up!");
 }
 
 void read_timer_input(Timer *timer, InputState *input_state)
@@ -151,57 +154,49 @@ int parse_chars_to_int(int curr_value, int digit, char chr)
 
 bool parse_input(Timer *timer, char *arg)
 {
-  int digit = 0;
   int hours = 0;
   int minutes = 0;
   int seconds = 0;
-
-  // 0 = h, 1 = m, 2 = s
-  int pos = 0;
+  int digit = 0;
+  int current_value = 0;
 
   while (*arg)
   {
-    if (*arg == ' ')
+    switch (*arg)
     {
-      arg++;
-      continue;
-    }
-
-    if (*arg == 'h' || *arg == 'm' || *arg == 's')
-    {
-      pos++;
-      digit = 0;
-      arg++;
-      continue;
-    }
-
-    if (*arg < '0' || *arg > '9')
-    {
-      return false;
-    }
-
-    switch (pos)
-    {
-      case 0:
-      {
-        hours = parse_chars_to_int(hours, digit, *arg);
+      case ' ':
+        arg++;
+        continue;
         break;
-      }
-      case 1:
-      {
-        minutes = parse_chars_to_int(minutes, digit, *arg);
+      case 'h':
+        hours = current_value;
         break;
-      }
-      case 2:
-      {
-        seconds = parse_chars_to_int(seconds, digit, *arg);
+      case 'm':
+        minutes = current_value;
         break;
-      }
+      case 's':
+        seconds = current_value;
+        break;
       default:
-        break;
+        if (*arg < '0' || *arg > '9')
+        {
+          return false;
+        }
+
+        current_value = parse_chars_to_int(current_value, digit, *arg);
+        digit++;
+        arg++;
+        continue;
     }
-    digit++;
+
+    current_value = 0;
+    digit = 0;
     arg++;
+  }
+
+  if (current_value != 0)
+  {
+    return false;
   }
 
   if (is_invalid_input(hours, minutes, seconds))
